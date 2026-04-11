@@ -36,16 +36,15 @@ function updatePopup(serialTitle, scopusInfo, icoreInfo){
     $.get(browser.runtime.getURL("html/popup_body.html"), (html) => {
         let popupBody = $(html);
 
-        if(scopusInfo["error"] || icoreInfo["error"]){
-            popupBody.find("#error_text").html(
-                (scopusInfo["error"]? scopusInfo["error"] : "") + 
-                "<br>" + (icoreInfo["error"]? icoreInfo["error"] : ""));
+        // Scopus section
+        if(scopusInfo["error"]){
+            popupBody.find("#scopus_error_text").html(
+                scopusInfo["error"]? scopusInfo["error"] : "");
         }
 
-        if (scopusInfo["warning"] || icoreInfo["warning"]){
-            popupBody.find("#warning_text").html(
-                (scopusInfo["warning"]? scopusInfo["warning"] : "") + 
-                "<br>" + (icoreInfo["warning"]? icoreInfo["warning"] : ""));
+        if (scopusInfo["warning"]){
+            popupBody.find("#scopus_warning_text").html(
+                scopusInfo["warning"]? scopusInfo["warning"] : "");
         }
 
         if (scopusInfo["type"] && scopusInfo["title"]){
@@ -92,15 +91,27 @@ function updatePopup(serialTitle, scopusInfo, icoreInfo){
             popupBody.find("#citescore_div").html(tableHTML);
         }
 
-        // display ICORE info if exists
+        // ICORE section
+
+        if(icoreInfo["error"]){
+            popupBody.find("#icore_error_text").html(
+                icoreInfo["error"]? icoreInfo["error"] : "");
+        }
+
+        if (icoreInfo["warning"]){
+            popupBody.find("#icore_warning_text").html(
+                icoreInfo["warning"]? icoreInfo["warning"] : "");
+        }
+
         if (icoreInfo["rank"]){
-            popupBody.find("#icore_div").html(
-                `<b>ICORE Search:</b> ${icoreInfo["title"]}, ${icoreInfo["acronym"]} <br>
-                 <b>ICORE Ranking:</b> ${icoreInfo["rank"]}`
+            popupBody.find("#conf_div").html(
+                `<b> ICORE Search </b> <hr>
+                 <b>Conference:</b> ${icoreInfo["title"]}, ${icoreInfo["acronym"]} <br>
+                 <b>Ranking:</b> ${icoreInfo["rank"]}`
             );
         }
 
-        // view more links
+        // View more section
 
         if(scopusInfo["scopusLink"]){
             popupBody.find("#view_more_scopus").html(

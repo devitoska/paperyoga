@@ -36,7 +36,7 @@
 .popup {
     background-color: #fff;
     position: relative;
-    top: 30% !important;
+    top: 20% !important;
     margin: 0 auto;
     box-shadow: 2px 2px 8px rgba(0,0,0,.2);
     border-width: 1px;
@@ -186,13 +186,13 @@
     background-color: rgb(221,90,78);
 }
 
-#error_div{
+.error{
     color: red;
     margin-top: 10px;
     text-align: center;
 }
 
-#warning_div{
+.warning{
     color: orange;
     margin-top: 10px;
     text-align: center;
@@ -251,4 +251,8 @@
 
 .cite_header_cell {
     font-weight: bold;
+}
+
+hr {
+    margin: 2px 0px;
 }
