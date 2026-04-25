@@ -10,7 +10,11 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "paperyoga@lezdu.it"
+      "id": "paperyoga@lezdu.it",
+      "data_collection_permissions": {
+        "required": ["websiteContent"],
+        "optional": []
+      }
     }
   },
   "icons": {
