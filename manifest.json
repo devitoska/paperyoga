@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "PaperYoga",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Browser extension to enhance Google Scholar with additional information about the search results.",
   "browser_action": {
     "default_title": "PaperYoga",

@@ -1,6 +1,6 @@
 # PaperYoga
 <p align = "center">
-    <img src="img/paperyoga320.png">
+    <img height=256 src="img/paperyoga320.png">
 </p>
 
 PaperYoga is a browser extension for Google Scholar that provides additional information on search results, in particular about journal and conference ranking. Built on Scopus API and portal.core.edu.au scraping.

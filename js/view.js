@@ -93,6 +93,12 @@ function updatePopup(serialTitle, scopusInfo, icoreInfo){
 
         // ICORE section
 
+        if (icoreInfo && Object.keys(icoreInfo).length > 0){
+            popupBody.find("#conf_div").append(
+                `<b> ICORE Search </b> <hr>`
+            );
+        }
+
         if(icoreInfo["error"]){
             popupBody.find("#icore_error_text").html(
                 icoreInfo["error"]? icoreInfo["error"] : "");
@@ -104,9 +110,8 @@ function updatePopup(serialTitle, scopusInfo, icoreInfo){
         }
 
         if (icoreInfo["rank"]){
-            popupBody.find("#conf_div").html(
-                `<b> ICORE Search </b> <hr>
-                 <b>Conference:</b> ${icoreInfo["title"]}, ${icoreInfo["acronym"]} <br>
+            popupBody.find("#conf_div").append(
+                `<b>Conference:</b> ${icoreInfo["title"]}, ${icoreInfo["acronym"]} <br>
                  <b>Ranking:</b> ${icoreInfo["rank"]}`
             );
         }
